@@ -20,6 +20,9 @@ else()
                            -Wno-missing-field-initializers)
 endif()
 
-# the assets next to the exe
-add_custom_command(TARGET nuclearwar POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:nuclearwar>/assets)
+# Local game files are optional at build time.
+if(IS_DIRECTORY "${CMAKE_SOURCE_DIR}/assets")
+    add_custom_command(TARGET nuclearwar POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/assets" "$<TARGET_FILE_DIR:nuclearwar>/assets"
+        VERBATIM)
+endif()
