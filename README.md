@@ -1,15 +1,15 @@
 # Nuclear War for Windows
 
+**[Download nuclearwar.exe for Windows (64-bit)](https://github.com/segrax/Nuclear-War/releases/download/windows-latest/nuclearwar.exe)**
+
 This is a native Windows port of New World Computing’s 1989 Amiga game
 *Nuclear War*, written in C. You need the original game files from both
 Amiga disks to play.
 
-## Download and play
+## Set up the game
 
-1. Sign in to GitHub, open **Actions → Windows build**, and select the
-   latest successful run on `main`.
-2. Under **Artifacts**, download `nuclearwar-windows-x64` and unzip it.
-3. Create an `assets` folder beside `nuclearwar.exe`. Copy the extracted
+1. Save `nuclearwar.exe` in its own folder.
+2. Create an `assets` folder beside `nuclearwar.exe`. Copy the extracted
    `data` and `fonts` folders from both disks into it, merging folders
    with the same name. Keep all subfolders intact.
 

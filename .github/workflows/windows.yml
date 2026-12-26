@@ -27,3 +27,37 @@ jobs:
           name: nuclearwar-windows-x64
           path: build/Release/nuclearwar.exe
           if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency: windows-latest-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: nuclearwar-windows-x64
+
+      - name: Publish the latest Windows executable
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          # Prevent an older build from replacing a newer download.
+          head_sha=$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)
+          if [[ "$GITHUB_SHA" != "$head_sha" ]]; then
+            echo "Skipping publication because main has advanced."
+            exit 0
+          fi
+
+          tag=windows-latest
+          if gh release view "$tag" >/dev/null; then
+            gh api --method PATCH "repos/$GH_REPO/git/refs/tags/$tag" -f sha="$GITHUB_SHA" --silent
+            gh release upload "$tag" nuclearwar.exe --clobber
+          else
+            gh release create "$tag" nuclearwar.exe --target "$GITHUB_SHA" \
+              --title "Latest Windows build (64-bit)" \
+              --notes "Requires the original Amiga game files. See the README for setup instructions."
+          fi
